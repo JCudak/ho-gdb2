@@ -10,7 +10,7 @@ from HOGDB.db.label import Label
 from HOGDB.db.property import Property
 from HOGDB.graph.graph_element import GraphElement
 from HOGDB.graph.node import Node
-from typing import List
+from typing import List, Any
 
 
 class HyperEdge(GraphElement):
@@ -65,7 +65,7 @@ class HyperEdge(GraphElement):
             and self.properties == other.properties
         )
 
-    def __getitem__(self, item) -> any | None:
+    def __getitem__(self, item) -> Any | None:
         """
         Get the value of a property by its key.
 

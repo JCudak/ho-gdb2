@@ -6,6 +6,7 @@
 #
 # main authors: Jakub Cudak
 #               Shriram Chandran
+from asyncio import sleep
 
 from neo4j import (
     GraphDatabase,
@@ -13,6 +14,8 @@ from neo4j import (
     Transaction as Neo4jTransaction,
 )
 from dotenv import load_dotenv
+from pandas import DataFrame
+
 from HOGDB.db.db import Database
 from HOGDB.db.label import Label
 from HOGDB.db.property import Property
@@ -216,7 +219,7 @@ class Neo4jDatabase(Database):
         edge_str, edge_fields = self._generate_query_strings("r", edge_schema)
         query = f"""
         MATCH (s{self.format_labels(start_labels)})-[r:{edge_label}]->(e{self.format_labels(end_labels)})
-        RETURN {start_str}, {end_str}, {edge_str}
+        RETURN {start_str}, {end_str}
         """
         self._write_to_csv(
             file_name,
@@ -584,11 +587,11 @@ class Neo4jDatabase(Database):
         file_path = file_name if as_url else f"file:///{file_name}"
         query = f"""
         LOAD CSV WITH HEADERS FROM '{file_path}'
-       
         AS row
         FIELDTERMINATOR '{delimiter}'
         CALL(row) {{
           WITH row
+          WHERE row.{node_schema.field_name} IS NOT NULL AND row.{node_schema.field_name} <> ''
           CREATE (hyperedge_node{hyperedge_labels_str}{hyperedge_schema_str})
           WITH row, hyperedge_node, split(row.{node_schema.field_name}, ';') as nodes
         UNWIND RANGE(0, SIZE(nodes) - 1) AS node_position
@@ -597,6 +600,8 @@ class Neo4jDatabase(Database):
           CREATE (hyperedge_node)-[:_adjacency]->(n)
         }} IN TRANSACTIONS OF {batch_size} ROWS
         """
+        print(query)
+
         self._execute_query(session, query)
 
     def import_subgraphs_from_csv(

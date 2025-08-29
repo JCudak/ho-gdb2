@@ -9,6 +9,9 @@
 # contributions: Jakub Cudak
 
 from abc import ABC, abstractmethod
+
+from pandas import DataFrame
+
 from HOGDB.db.label import Label
 from HOGDB.db.property import Property
 from HOGDB.db.schema import Schema

@@ -477,9 +477,9 @@ class GraphStorage:
         self.db.export_edges_to_csv(
             self.session,
             file_name,
-            start_node_label,
+            [start_node_label],
             start_node_schema,
-            end_node_label,
+            [end_node_label],
             end_node_schema,
             edge_label,
             edge_schema,

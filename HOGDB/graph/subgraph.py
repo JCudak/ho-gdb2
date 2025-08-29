@@ -11,7 +11,7 @@ from HOGDB.db.property import Property
 from HOGDB.graph.node import Node
 from HOGDB.graph.edge import Edge
 from HOGDB.graph.graph_element import GraphElement
-from typing import List, Optional
+from typing import List, Optional, Any
 
 
 class Subgraph(GraphElement):
@@ -85,7 +85,7 @@ class Subgraph(GraphElement):
             return False
         return self.labels == value.labels and self.properties == value.properties
 
-    def __getitem__(self, item) -> any | None:
+    def __getitem__(self, item) -> Any | None:
         """
         Get the value of a property by its key.
 
@@ -168,7 +168,7 @@ class SubgraphEdge(GraphElement):
             and self.properties == value.properties
         )
 
-    def __getitem__(self, item) -> any | None:
+    def __getitem__(self, item) -> Any | None:
         """
         Get the value of a property by its key.
 

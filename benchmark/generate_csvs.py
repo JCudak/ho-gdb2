@@ -343,9 +343,9 @@ def get_rand_tuple(n: int = 20000, m: int = 50) -> None:
 def get_rand_hypergraph(
     num_edges: int,
     num_nodes: int,
-    edge_size_range: Tuple[int, int] = (3, 10),
-    edge_size_dist: Tuple[str, int] = ("peak_at", 20),
-    sigmas: Tuple[int, int] = (2, 6),
+    edge_size_range: tuple[int, int] = (3, 10),
+    edge_size_dist: tuple[str, int] = ("peak_at", 20),
+    sigmas: tuple[int, int] = (2, 6),
     seed: int = None,
 ) -> None:
     """
